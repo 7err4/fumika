@@ -51,8 +51,8 @@
 <style>
   .adv { border: 1px solid var(--rule); border-radius: var(--radius); background: var(--sheet); padding: 6px 10px; }
   .adv[open] { padding-bottom: 10px; }
-  summary { cursor: pointer; font-size: 12.5px; font-weight: 600; color: var(--ink-2); display: flex; align-items: center; gap: 8px; padding: 2px 0; }
-  .badge { font-size: 11px; font-weight: 600; color: var(--pencil); border: 1px solid var(--pencil); border-radius: 99px; padding: 0 7px; }
+  summary { cursor: pointer; font-size: 12.5px; font-weight: 600; color: var(--ink-2); padding: 2px 0; }
+  .badge { margin-left: 8px; font-size: 11px; font-weight: 600; color: var(--pencil); border: 1px solid var(--pencil); border-radius: 99px; padding: 0 7px; }
   .grid { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 5px 10px; align-items: center; margin-top: 8px; }
   label { font-size: 12px; font-weight: 600; color: var(--ink-2); }
   label.mark { color: var(--pencil); }

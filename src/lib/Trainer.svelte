@@ -384,8 +384,8 @@
   .hint { margin: 0; font-size: 12px; color: var(--ink-3); }
   .actions { display: flex; gap: 8px; margin: 16px 0 6px; }
   .tadv { margin-top: 14px; border: 1px solid var(--rule); border-radius: var(--radius); padding: 6px 12px 10px; background: var(--sheet); }
-  .tadv summary { cursor: pointer; font-size: 12.5px; font-weight: 600; color: var(--ink-2); display: flex; gap: 8px; align-items: center; }
-  .tadv .badge { font-size: 11px; color: var(--pencil); border: 1px solid var(--pencil); border-radius: 99px; padding: 0 7px; }
+  .tadv summary { cursor: pointer; font-size: 12.5px; font-weight: 600; color: var(--ink-2); }
+  .tadv .badge { margin-left: 8px; font-size: 11px; color: var(--pencil); border: 1px solid var(--pencil); border-radius: 99px; padding: 0 7px; }
   .tgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr) minmax(90px, 1fr)); gap: 6px 10px; align-items: center; margin: 10px 0 4px; }
   .tgrid label { font-size: 12.5px; font-weight: 600; color: var(--ink-2); }
   .tgrid label.mark { color: var(--pencil); }
