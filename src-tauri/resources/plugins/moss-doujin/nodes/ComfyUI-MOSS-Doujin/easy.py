@@ -1,12 +1,14 @@
 # -*- coding: utf-8 -*-
 """One-node doujin page for beginners: 3-4 fields. Loads the MOSS models itself (cached), picks the panel layout from the number
 of lines, builds the JSON layout, renders 3 seeds and returns the one with the fewest stray (unprompted) speech bubbles."""
+import gc
 import random
 import re
 
 import numpy as np
 import torch
 
+import comfy.model_management
 import folder_paths
 import nodes as comfy_nodes
 
@@ -196,6 +198,13 @@ class MossEasyDoujinPage:
         return render_page(style, characters, page, o, o["seed"])
 
 
+def _free_vram():
+    """Each page patches its own copy of the model, and the copy of the last page would stay in VRAM (the files stay in RAM)."""
+    comfy.model_management.unload_all_models()
+    gc.collect()
+    comfy.model_management.soft_empty_cache(True)
+
+
 def render_page(style, characters, page, o, seed):
     """-> (best image, all versions). Shared by the page and the book node. o = settings from _opts()"""
     direction = DIRECTIONS.get(o["reading_direction"], "ltr")
@@ -214,6 +223,7 @@ def render_page(style, characters, page, o, seed):
     note = (f"The title logo{' and the small subtitle are' if sub else ' is'} the only lettering on the cover; everything else is pure "
             "illustration.") if cover else ""
     js, boxes = layouts.page_json(sty, lay, panels, bub, W, H, note=note, direction=direction)
+    _free_vram()
     unet, turbo, clip, vae = _models(o)
     slow = slow or turbo is None
     model = unet if slow else turbo
