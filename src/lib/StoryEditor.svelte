@@ -159,6 +159,7 @@
   .help { margin: -2px 0 2px; font-size: 12px; color: var(--ink-3); }
   .help code { white-space: nowrap; font-family: inherit; color: var(--ink-2); background: var(--nr-wash); padding: 1px 5px; border-radius: 3px; }
   textarea, select, input:not([type="checkbox"]) { width: 100%; font-size: 13px; }
+  #pagetext { flex-shrink: 0; }   /* a flex item of the inspector column, which would squash it to one line */
   .cards { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
   .card { border: 1px solid var(--rule); border-radius: var(--radius); background: var(--sheet); padding: 8px 10px 10px; display: flex; flex-direction: column; gap: 6px; }
   .card textarea { field-sizing: content; min-height: 3.2em; max-height: 12em; resize: vertical; }
