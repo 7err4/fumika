@@ -51,6 +51,12 @@ class SpeakerSyntax(unittest.TestCase):
                                                 (1, "by Fumika", "subtitle")])
         self.assertTrue(all(b[3] is None for b in bub)); self.assertTrue(title)
 
+    def test_names_next_to_cjk(self):
+        chars = "Fumika: black ponytail\n文香: silver hair"
+        for what, want in (("夜里Fumika坐在桌前", "夜里Fumika (black ponytail)坐在桌前"), ("夜の文香が笑う", "夜の文香 (silver hair)が笑う"),
+                           ("Fumikas desk", "Fumikas desk"), ("Fumika's desk", "Fumika (black ponytail)'s desk")):
+            self.assertEqual(parse_page(what, chars)[0], [want])
+
     def test_speaker_text_and_spec(self):
         _, bub, _ = parse_page("Sora and Fumika in the studio | Fumika: Seven pages?! | +Fumika: By TOMORROW?!", CHARS)
         self.assertEqual(bub[0][1], "Seven pages?!")

@@ -83,13 +83,16 @@ export function setMood(what: string, m: Mood): string {
 /** "what happens" without the mood wording (what the card shows in its text field) */
 export const plainWhat = (what: string) => setMood(what, "normal");
 
+// Chinese, Japanese and Korean text has no spaces around a name, so these characters never continue one (same as story.py)
+const WORD = "(?![\\u3040-\\u30ff\\u3400-\\u4dbf\\u4e00-\\u9fff\\uac00-\\ud7af])[\\p{L}\\p{N}_]";
+
 /** characters of a card: speakers plus names mentioned in "what happens", in the order the node would use them */
 export function panelCast(p: Panel, names: string[]): string[] {
   const esc = (n: string) => n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   const hits: [number, string][] = [];
   let what = p.what;
   for (const n of [...names].sort((a, b) => b.length - a.length)) {   // longest first: "Casual Fumika" before "Fumika"
-    const re = new RegExp(`(?<![\\w@])\\b${esc(n)}\\b`, "g");
+    const re = new RegExp(`(?<!${WORD}|@)${esc(n)}(?!${WORD})`, "gu");
     what = what.replace(re, (m, off: number) => { hits.push([off, n]); return "@".repeat(m.length); });
   }
   const mentioned = hits.sort((a, b) => a[0] - b[0]).map((h) => h[1]);
