@@ -34,10 +34,14 @@ def split_speaker(t, names):
     return list(dict.fromkeys(who)), bool(m.group(1)), m.group(3).strip()
 
 
+# Chinese, Japanese and Korean text has no spaces around a name, so these characters never continue one ("Fumika坐在桌前")
+CJK = r"\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff\uac00-\ud7af"
+
+
 def _placeholders(desc, names):
     """mark every whole-word name as @@k@@ (k = index in names, longest names first so 'Casual Fumika' beats 'Fumika')"""
     for k in sorted(range(len(names)), key=lambda i: -len(names[i])):
-        desc = re.sub(rf"(?<![\w@])\b{re.escape(names[k])}\b", f"@@{k}@@", desc)
+        desc = re.sub(rf"(?<![^\W{CJK}])(?<!@){re.escape(names[k])}(?![^\W{CJK}])", f"@@{k}@@", desc)
     return desc
 
 

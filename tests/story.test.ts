@@ -80,6 +80,14 @@ test("cast of a card: speakers first, then mentions, longest names win", () => {
   assert.deepEqual(panelCast(p, N), ["Sora", "Casual Fumika"]);
 });
 
+test("names next to Chinese or Japanese text", () => {
+  const names = ["Fumika", "文香"];
+  const cast = (what: string) => panelCast({ what, texts: [] }, names);
+  assert.deepEqual(cast("夜里Fumika坐在桌前"), ["Fumika"]);
+  assert.deepEqual(cast("夜の文香が笑う"), ["文香"]);
+  assert.deepEqual(cast("Fumikas desk"), []);
+});
+
 test("panel moods live in the panel text and come off again", async () => {
   const { moodOf, setMood, plainWhat } = await import("../src/lib/story.ts");
   const d = setMood("Fumika on a stage", "dream");
